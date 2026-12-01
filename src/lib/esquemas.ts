@@ -17,7 +17,7 @@ const MENSAGEM_DO_CORPO = 'O corpo precisa ser um objeto JSON';
 
 /** O corpo da requisição: um objeto com os campos da rota. */
 export function corpoJson<T extends ZodRawShape>(campos: T) {
-  return z.object(campos, { invalid_type_error: MENSAGEM_DO_CORPO });
+  return z.object(campos, { error: MENSAGEM_DO_CORPO });
 }
 
 /**
@@ -26,16 +26,19 @@ export function corpoJson<T extends ZodRawShape>(campos: T) {
  * erro de digitação.
  */
 export function uuidObrigatorio(campo: string) {
+  const obrigatorio = `${campo} é obrigatório`;
   const formatoInvalido = `${campo} precisa ser um UUID válido`;
   return z
-    .string({ required_error: `${campo} é obrigatório`, invalid_type_error: formatoInvalido })
+    .string({
+      error: (iss) => (iss.input === undefined ? obrigatorio : formatoInvalido),
+    })
     .trim()
-    .uuid(formatoInvalido);
+    .pipe(z.uuid({ error: formatoInvalido }));
 }
 
 /** A página do documento, de 1 a 999; texto numérico é aceito, como antes. */
 export const paginaDoDocumento = z.coerce
-  .number({ invalid_type_error: MENSAGEM_DA_PAGINA })
+  .number({ error: MENSAGEM_DA_PAGINA })
   .int(MENSAGEM_DA_PAGINA)
   .min(1, MENSAGEM_DA_PAGINA)
   .max(PAGINA_MAXIMA, MENSAGEM_DA_PAGINA)

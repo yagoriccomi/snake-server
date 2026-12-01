@@ -32,7 +32,7 @@ export const corpoDeAssinaturaDeJustificativa = corpoJson({
     return { justificationId: corpo.justificationId };
   }
   contexto.addIssue({
-    code: z.ZodIssueCode.custom,
+    code: 'custom',
     message: 'Envie exatamente um: classId ou justificationId',
   });
   return z.NEVER;
