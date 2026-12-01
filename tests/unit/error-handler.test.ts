@@ -58,8 +58,8 @@ describe('classificarErro', () => {
     it('deveResponderComAFraseDoPrimeiroProblemaDoEsquema', () => {
       // Contrato § 13.6: o aluno lê o que corrigir, uma frase por problema.
       const schema = z.object({
-        paymentId: z.string({ required_error: 'paymentId é obrigatório' }),
-        pagina: z.number({ required_error: 'pagina precisa estar entre 1 e 999' }),
+        paymentId: z.string({ error: 'paymentId é obrigatório' }),
+        pagina: z.number({ error: 'pagina precisa estar entre 1 e 999' }),
       });
       const falha = schema.safeParse({});
       const resultado = classificarErro((falha as { error: ZodError }).error);
